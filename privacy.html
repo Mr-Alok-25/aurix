@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURIX · Privacy policy</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04040a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23f5a65b' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M22 4 41 39H3Z'/%3E%3Cpath d='M13 30h18'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#04040a;--ink:#f6efe8;--mut:#a99c91;--amb:#f5a65b;--cy:#3cc8e8;--line:rgba(245,166,91,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 500px at 10% -5%,rgba(245,166,91,.22),transparent 60%),radial-gradient(800px 500px at 100% 30%,rgba(60,200,232,.14),transparent 60%),var(--bg);color:var(--ink);font:15.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo svg{width:28px;height:28px}
+.logo b{font-size:17px;font-weight:300;letter-spacing:7px;color:var(--amb)}
+.back{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:12px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin-bottom:6px}
+.upd{color:var(--mut);font-size:13px;margin-bottom:22px}
+h2{font-size:18px;color:var(--amb);margin:26px 0 6px}
+p,li{color:#d8cdc3}
+ul{padding-left:20px}li{margin-bottom:6px}
+.box{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+a{color:var(--amb)}
+footer{margin-top:34px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="./"><svg viewBox="0 0 44 44" fill="none" stroke="#f5a65b" stroke-width="2.6" stroke-linejoin="round"><path d="M22 4 L41 39 L3 39 Z"/><path d="M13 30 H31"/></svg><b>AURIX</b></a>
+    <a class="back" href="./">← Back to the app page</a>
+  </div>
+
+  <h1>Privacy policy</h1>
+  <p class="upd">Last updated: December 2026 · AURIX is a personal project by Alok Kumar</p>
+
+  <div class="box"><p><b>The short version:</b> AURIX has no account and no tracking of its own. Your favourites, playlists and searches stay on your phone. AURIX does not sell your data.</p></div>
+
+  <h2>What stays on your phone</h2>
+  <ul>
+    <li>Your favourites, playlists, recently played songs and your saved searches.</li>
+    <li>Your name and your profile picture (if you added them).</li>
+    <li>The song cache: parts of the songs you listened to, kept for a while so going back or playing again is quick. It is limited to 400 MB and can be cleared in Profile &gt; Storage &amp; Backup.</li>
+    <li>All of this is deleted if you uninstall the app. Backups are files that you choose to save yourself.</li>
+  </ul>
+
+  <h2>What is sent to other services</h2>
+  <ul>
+    <li><b>YouTube:</b> the songs and words you search for are sent to YouTube to find and play music, and pictures (thumbnails) load from YouTube.</li>
+    <li><b>Google search suggestions:</b> while you type in the search box, your words are sent to Google to suggest searches.</li>
+    <li><b>LRCLIB (lrclib.net):</b> when you open Lyrics, the song title is sent to this free service to find the lyrics.</li>
+    <li><b>GitHub:</b> the update check and the download page are on GitHub Pages and GitHub Releases. GitHub can see the normal connection details of anyone who opens the page or downloads the file.</li>
+  </ul>
+
+  <h2>Ads</h2>
+  <p>AURIX shows one small banner ad at the top, provided by Google AdMob. To show an ad, AdMob may use your phone's advertising ID and basic device information. Your songs, playlists and searches are not shared with AdMob. You can reset or delete the advertising ID in your phone's Settings &gt; Google &gt; Ads.</p>
+
+  <h2>Anonymous usage statistics and crash reports</h2>
+  <p>AURIX uses Google Firebase Analytics to count how many people use the app and for how long, and Firebase Crashlytics to find crashes. It records anonymous things, such as which screens are opened, how many minutes music plays and where the app crashed, plus basic device details like the phone model, the Android version and the country. It does not record the names of the songs you play or the words you search for. You can switch this off at any time in the app: Profile &gt; Privacy &amp; Security.</p>
+
+  <h2>Children</h2>
+  <p>AURIX is not made for children under 13 and does not knowingly collect data from them.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, this page is updated and the date at the top changes.</p>
+
+  <h2>Questions</h2>
+  <p>Write to the developer on GitHub: <a id="gh" href="#" target="_blank" rel="noopener">GitHub</a>.</p>
+
+  <footer>© AURIX · <a href="./">Home</a></footer>
+</div>
+<script>
+(function () {
+  var host = location.hostname, user = host.slice(-10) === ".github.io" ? host.split(".")[0] : "";
+  var gh = document.getElementById("gh");
+  if (user) { gh.href = "https://github.com/" + user; gh.textContent = "github.com/" + user; } else { gh.style.display = "none"; }
+})();
+</script>
+</body>
+</html>
