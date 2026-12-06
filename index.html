@@ -3,170 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURIX · Feel beyond sound</title>
+<meta name="description" content="AURIX is a music player for Android. Smart search, synced lyrics, a clean equalizer and a queue that never runs out.">
 <!-- keeps this page out of Google search, so only people you send the link to find it -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#050404">
-<title>AURIX - Feel beyond sound</title>
+<meta name="theme-color" content="#04040a">
+<!-- The picture and words that WhatsApp, Telegram and others show when the link is shared.
+     Replace YOUR-GITHUB-USERNAME with your GitHub username (3 places below). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AURIX · Feel beyond sound">
+<meta property="og:description" content="A music player for Android. Smart search, synced lyrics and a clean equalizer. Tap to download.">
+<meta property="og:url" content="https://YOUR-GITHUB-USERNAME.github.io/aurix/">
+<meta property="og:image" content="https://YOUR-GITHUB-USERNAME.github.io/aurix/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://YOUR-GITHUB-USERNAME.github.io/aurix/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23f5a65b' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M22 4 41 39H3Z'/%3E%3Cpath d='M13 30h18'/%3E%3C/svg%3E">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <style>
-  :root { --bg:#050404; --s1:#12100e; --s2:#211c18; --text:#f6efe8; --sub:#a99c91; --amber:#f5a65b; --copper:#8a5a2b; --line:#8a5a2b55; }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         min-height: 100vh; overflow-x: hidden; }
-  body.has-bar { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
-  a { color: inherit; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px; }
+:root{--bg:#04040a;--ink:#f6efe8;--mut:#a99c91;--amb:#f5a65b;--cy:#3cc8e8;--cop:#8a5a2b;--line:rgba(245,166,91,.28);--glass:rgba(255,255,255,.045)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;min-height:100vh}
+body.bar{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+#bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){width:48vw;height:48vw;min-width:300px;min-height:300px;left:-12vw;top:-10vw;background:radial-gradient(circle,#f5a65b99,transparent 70%);animation:a1 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:44vw;height:44vw;min-width:280px;min-height:280px;right:-12vw;top:30vh;background:radial-gradient(circle,#3cc8e877,transparent 70%);animation:a2 22s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:50vw;height:50vw;min-width:300px;min-height:300px;left:20vw;bottom:-22vw;background:radial-gradient(circle,#8a5a2b88,transparent 70%);animation:a3 26s ease-in-out infinite alternate}
+@keyframes a1{to{transform:translate(40vw,30vh) scale(1.2)}}
+@keyframes a2{to{transform:translate(-36vw,-18vh) scale(1.15)}}
+@keyframes a3{to{transform:translate(22vw,-26vh) scale(1.25)}}
+body.lite .aurora i{filter:blur(50px);animation:none}
+.topline{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;background:linear-gradient(90deg,var(--amb),var(--cy));transform-origin:0 50%;transform:scaleX(0)}
 
-  /* moving lights in the background */
-  .glow { position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: .5; pointer-events: none; }
-  .g1 { width: 380px; height: 380px; background: #f5a65b33; top: -120px; left: -100px; animation: d1 16s ease-in-out infinite alternate; }
-  .g2 { width: 340px; height: 340px; background: #8a5a2b44; bottom: -120px; right: -100px; animation: d2 19s ease-in-out infinite alternate; }
-  @keyframes d1 { to { transform: translate(55vw, 30vh); } }
-  @keyframes d2 { to { transform: translate(-50vw, -25vh); } }
+/* top bar */
+.nav{position:sticky;top:0;z-index:50;background:rgba(4,4,10,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,166,91,.14);padding-top:env(safe-area-inset-top)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
+.logo svg{width:28px;height:28px;flex:none;animation:tri 9s ease-in-out infinite}
+@keyframes tri{50%{transform:rotate(8deg) scale(1.08);filter:drop-shadow(0 0 8px #f5a65b)}}
+.logo b{font-size:17px;font-weight:300;letter-spacing:7px;color:var(--amb);text-shadow:0 0 18px #f5a65b66}
+.navr{display:flex;gap:6px;align-items:center}
+.navr a.l{color:var(--mut);text-decoration:none;font-size:13px;padding:6px 8px;border-radius:10px}
+@media (max-width:560px){.navr a.l{display:none}}
 
-  /* top bar */
-  .top { position: sticky; top: 0; z-index: 20; background: #050404cc; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-         border-bottom: 1px solid #8a5a2b33; padding-top: env(safe-area-inset-top); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; gap: 10px; }
-  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; min-width: 0; }
-  .logo svg { width: 28px; height: 28px; flex: none; }
-  .logo b { font-size: 17px; font-weight: 300; letter-spacing: 6px; color: var(--amber); }
+/* buttons: small, they never overlap */
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:700;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.main{background:linear-gradient(135deg,#ffd9aa,#f5a65b 55%,#c97a2b);color:#1a1008}
+.btn.main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{55%,100%{transform:translateX(120%)}}
+.btn.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,166,91,.55)}70%,100%{box-shadow:0 0 0 16px rgba(245,166,91,0)}}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.sq{width:46px;padding:0}
+.btn.small{height:36px;padding:0 14px;font-size:13px;border-radius:12px}
+.btn:active{transform:scale(.97)}
 
-  /* buttons: small, never overlap */
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 14px;
-         font-size: 15px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; max-width: 100%; }
-  .btn.main { background: linear-gradient(135deg, #ffcf99, #f5a65b, #c97a2b); color: #1a1008; }
-  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; }
-  .btn.sq { width: 44px; padding: 0; }
-  .btn.small { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 12px; }
-  .btn svg { width: 18px; height: 18px; flex: none; }
-  .btn:active { transform: scale(.97); }
+/* hero */
+.hero{display:grid;gap:26px;padding:34px 0 10px;align-items:center}
+@media (min-width:820px){.hero{grid-template-columns:1.05fr .95fr;padding-top:60px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;color:var(--cy);border:1px solid rgba(60,200,232,.35);background:rgba(60,200,232,.07);padding:6px 12px;border-radius:99px;margin-bottom:16px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(34px,8.6vw,66px);line-height:1.04;letter-spacing:-.02em;margin-bottom:14px}
+.swap{display:inline-block;background:linear-gradient(90deg,#f5a65b,#ffe3bf,#3cc8e8,#f5a65b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s linear infinite;transition:opacity .25s,transform .25s}
+.swap.out{opacity:0;transform:translateY(10px)}
+@keyframes shim{to{background-position:300% 0}}
+.lead{color:var(--mut);font-size:16.5px;max-width:480px;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12px;color:var(--mut);border:1px solid rgba(245,166,91,.22);background:var(--glass);padding:5px 10px;border-radius:99px}
+.note{color:var(--mut);font-size:12.5px;margin-top:12px}
 
-  /* hero */
-  .hero { display: grid; gap: 28px; padding: 26px 0 8px; align-items: center; }
-  h1 { font-size: clamp(28px, 7.4vw, 44px); line-height: 1.12; margin-bottom: 10px; }
-  h1 span { color: var(--amber); }
-  .lead { color: var(--sub); font-size: 16px; max-width: 480px; margin-bottom: 18px; }
-  .note { color: var(--sub); font-size: 12.5px; margin-top: 10px; }
-  @media (min-width: 760px) { .hero { grid-template-columns: 1.1fr .9fr; padding-top: 44px; } }
+/* the phone */
+.stage{position:relative;display:grid;place-items:center;perspective:900px;min-height:430px}
+.pw{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.phone{--rx:0deg;--ry:0deg;position:relative;width:min(236px,60vw);aspect-ratio:9/18.4;border-radius:36px;border:6px solid #1b1612;background:linear-gradient(160deg,#150e09,#07070d 70%);box-shadow:0 0 0 1px rgba(245,166,91,.4),0 30px 80px rgba(245,166,91,.18),inset 0 0 60px rgba(60,200,232,.1);transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;overflow:hidden;padding:16px 12px;display:flex;flex-direction:column;gap:9px}
+.phone::before{content:"";position:absolute;top:6px;left:50%;width:50px;height:5px;margin-left:-25px;border-radius:5px;background:#1b1612}
+.disc{margin-top:8px;width:62%;aspect-ratio:1;border-radius:50%;align-self:center;background:conic-gradient(from 0deg,#2a1608,#f5a65b,#3a1d09,#3cc8e8,#2a1608);position:relative;animation:spin 7s linear infinite;box-shadow:0 0 30px rgba(245,166,91,.4)}
+.disc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#070608;border:2px solid #f5a65b}
+.disc i{position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.t1{font-weight:700;font-size:13px}.t2{color:var(--amb);font-size:11px;margin-top:-6px}
+.pbar{height:4px;border-radius:4px;background:#241c16;overflow:hidden}
+.pbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd9aa,var(--amb));animation:prog 12s linear infinite}
+@keyframes prog{to{width:100%}}
+.bars{display:flex;align-items:flex-end;gap:3px;height:34px}
+.bars i{flex:1;border-radius:3px;background:linear-gradient(var(--amb),#7a3b12);height:20%;animation:eq var(--d,1s) ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.11s)}
+@keyframes eq{to{height:100%}}
+.lyr{display:grid;gap:3px;font-size:11px;text-align:center;margin-top:auto}
+.lyr p{color:var(--mut);opacity:.5;animation:lyr 9s infinite}
+.lyr p:nth-child(2){animation-delay:3s}.lyr p:nth-child(3){animation-delay:6s}
+@keyframes lyr{0%,100%{opacity:.4;color:var(--mut);font-weight:400}8%,30%{opacity:1;color:var(--amb);font-weight:700}38%{opacity:.4;color:var(--mut);font-weight:400}}
+.ring{position:absolute;border-radius:50%;border:1px solid var(--line);pointer-events:none;animation:spin 24s linear infinite}
+.ring.r1{width:min(340px,86vw);aspect-ratio:1}
+.ring.r2{width:min(420px,100vw);aspect-ratio:1;border-style:dashed;border-color:rgba(60,200,232,.25);animation-duration:34s;animation-direction:reverse}
+.ring.r3{width:min(270px,70vw);aspect-ratio:1;border-color:rgba(245,166,91,.45);animation-duration:16s}
+.ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--amb);box-shadow:0 0 14px var(--amb)}
+.fl{position:absolute;padding:6px 10px;border-radius:12px;font-size:11.5px;background:rgba(8,8,16,.72);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;animation:fl 5s ease-in-out infinite}
+.fl.f1{top:6%;left:0}.fl.f2{top:30%;right:0;animation-delay:-1.4s}.fl.f3{bottom:24%;left:0;animation-delay:-2.6s}.fl.f4{bottom:5%;right:4%;animation-delay:-3.6s}
+@keyframes fl{50%{transform:translateY(-9px)}}
+@media (max-width:420px){.fl.f2,.fl.f4{display:none}}
 
-  /* the phone drawn with CSS */
-  .phone-wrap { display: flex; justify-content: center; }
-  .phone { width: min(230px, 62vw); aspect-ratio: 9 / 18.2; border-radius: 34px; border: 6px solid #1d1814; background: #0a0807;
-           box-shadow: 0 20px 60px #f5a65b22, 0 0 0 1px #8a5a2b55; padding: 16px 12px; position: relative; overflow: hidden;
-           display: flex; flex-direction: column; gap: 10px; animation: float 6s ease-in-out infinite; }
-  @keyframes float { 50% { transform: translateY(-8px); } }
-  .phone::before { content: ""; position: absolute; top: 6px; left: 50%; width: 54px; height: 5px; margin-left: -27px; border-radius: 5px; background: #1d1814; }
-  .art { margin-top: 10px; aspect-ratio: 1; border-radius: 20px; background: linear-gradient(135deg, #f5a65b, #7a3b12 70%, #2a1305);
-         position: relative; overflow: hidden; flex: none; }
-  .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, #ffffff44 50%, transparent 65%);
-                transform: translateX(-100%); animation: shine 4.5s ease-in-out infinite; }
-  @keyframes shine { 60%, 100% { transform: translateX(100%); } }
-  .ttl { font-weight: 700; font-size: 13px; }
-  .art-name { color: var(--amber); font-size: 11px; margin-top: -6px; }
-  .bar { height: 4px; border-radius: 4px; background: var(--s2); overflow: hidden; }
-  .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffcf99, var(--amber)); animation: prog 12s linear infinite; }
-  @keyframes prog { to { width: 100%; } }
-  .eq { display: flex; align-items: flex-end; gap: 3px; height: 34px; }
-  .eq i { flex: 1; border-radius: 3px; background: linear-gradient(var(--amber), #7a3b12); height: 20%; animation: eq 1s ease-in-out infinite; animation-delay: var(--d); }
-  @keyframes eq { 50% { height: 100%; } }
-  .ly { display: grid; gap: 4px; font-size: 11.5px; text-align: center; margin-top: auto; }
-  .ly p { color: var(--sub); opacity: .5; animation: lyr 9s infinite; }
-  .ly p:nth-child(2) { animation-delay: 3s; } .ly p:nth-child(3) { animation-delay: 6s; }
-  @keyframes lyr { 0%, 100% { opacity: .45; color: var(--sub); font-weight: 400; } 8%, 30% { opacity: 1; color: var(--amber); font-weight: 700; } 38% { opacity: .45; color: var(--sub); font-weight: 400; } }
+/* genre strip */
+.marq{margin:22px 0 6px;overflow:hidden;border-block:1px solid rgba(245,166,91,.16);padding:10px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mt{display:flex;width:max-content;animation:marq 34s linear infinite}
+.mt span{padding:0 18px;color:var(--mut);font-size:13px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+.mt span b{color:var(--amb);font-weight:600}
+@keyframes marq{to{transform:translateX(-50%)}}
 
-  /* sections */
-  h2 { font-size: 19px; margin: 40px 0 14px; }
-  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 26px; }
-  @media (min-width: 560px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-  .stat { background: var(--s1); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; min-width: 0; }
-  .stat small { display: block; color: var(--sub); font-size: 11.5px; }
-  .stat b { font-size: 17px; color: var(--amber); overflow-wrap: anywhere; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-  .f { background: var(--s1); border: 1px solid #8a5a2b44; border-radius: 16px; padding: 12px 14px; font-size: 13.5px; color: var(--sub); min-width: 0; }
-  .f b { display: block; color: var(--text); font-size: 14.5px; margin-bottom: 2px; }
-  .f i { font-style: normal; display: block; font-size: 18px; margin-bottom: 4px; }
-  .log { display: grid; gap: 10px; }
-  .rel { background: var(--s1); border: 1px solid #8a5a2b44; border-radius: 16px; padding: 12px 14px; }
-  .rel header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 6px; }
-  .rel header b { color: var(--amber); }
-  .rel header small { color: var(--sub); font-size: 12px; }
-  .rel ul { padding-left: 18px; color: var(--sub); font-size: 13.5px; }
-  .rel li { margin-bottom: 3px; overflow-wrap: anywhere; }
-  .rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; -webkit-overflow-scrolling: touch; }
-  .rail img { height: min(420px, 62vh); border-radius: 22px; border: 1px solid var(--line); scroll-snap-align: center; flex: none; background: var(--s1); }
-  .steps { display: grid; gap: 10px; }
-  .step { display: flex; gap: 12px; align-items: flex-start; background: var(--s1); border: 1px solid #8a5a2b44; border-radius: 16px; padding: 12px 14px; }
-  .step .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #ffcf99, var(--amber)); color: #1a1008;
-             font-weight: 800; display: grid; place-items: center; font-size: 14px; }
-  .step p { color: var(--sub); font-size: 14px; } .step b { color: var(--text); }
-  details { background: var(--s1); border: 1px solid #8a5a2b44; border-radius: 14px; padding: 11px 14px; margin-bottom: 8px; }
-  summary { cursor: pointer; font-weight: 600; font-size: 14.5px; }
-  details p { color: var(--sub); margin-top: 6px; font-size: 14px; }
-  .desk { display: none; margin-top: 26px; background: var(--s1); border: 1px solid var(--line); border-radius: 20px; padding: 16px;
-          gap: 16px; align-items: center; }
-  .desk.show { display: flex; flex-wrap: wrap; }
-  .desk img { width: 132px; height: 132px; border-radius: 14px; background: #fff; flex: none; }
-  .desk div { flex: 1 1 200px; min-width: 0; }
-  footer { margin: 44px 0 30px; color: var(--sub); font-size: 13px; text-align: center; }
-  footer a { color: var(--amber); text-decoration: none; }
+/* sections */
+section{scroll-margin-top:70px}
+h2{font-size:clamp(22px,5vw,30px);margin:46px 0 6px;letter-spacing:-.01em}
+h2 small{display:block;font-size:12px;letter-spacing:3px;color:var(--cy);font-weight:500;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:16px;max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.stat small{display:block;color:var(--mut);font-size:11.5px}
+.stat b{font-size:19px;color:var(--amb);overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{position:relative;--mx:50%;--my:50%;background:var(--glass);border-radius:18px;padding:16px;min-width:0;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:linear-gradient(120deg,transparent,var(--amb),var(--cy),transparent);background-size:300% 100%;animation:sweep 7s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(170px circle at var(--mx) var(--my),rgba(245,166,91,.16),transparent 60%);pointer-events:none}
+@keyframes sweep{to{background-position:300% 0}}
+.card i{font-style:normal;display:block;font-size:22px;margin-bottom:6px}
+.card b{display:block;font-size:15px;margin-bottom:3px}
+.card p{color:var(--mut);font-size:13.5px}
 
-  /* small download bar that appears after the first screen */
-  .bar-dl { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #12100ef2; border-top: 1px solid var(--line);
-            padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); display: none; align-items: center; justify-content: space-between; gap: 10px; }
-  .bar-dl.show { display: flex; }
-  .bar-dl span { font-size: 13px; color: var(--sub); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bar-dl span b { color: var(--text); }
+/* equalizer demo */
+.eqbox{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.eqbars{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:150px}
+.eqb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:0}
+.eqb div{width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(var(--cy),var(--amb));transition:height .6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 20px rgba(245,166,91,.25)}
+.eqb small{font-size:10.5px;color:var(--mut)}
+.eqchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.eqchips button{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
+.eqchips button.on{background:linear-gradient(135deg,#ffd9aa,#f5a65b);color:#1a1008;font-weight:700;border-color:transparent}
+#eqnote{color:var(--mut);font-size:12.5px;margin-top:10px}
 
-  /* items slide in when you scroll to them */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+/* install */
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffd9aa,var(--amb));color:#1a1008;font-weight:800;display:grid;place-items:center;font-size:14px}
+.step p{color:var(--mut);font-size:14px}.step b{color:var(--ink)}
+details{background:var(--glass);border:1px solid rgba(245,166,91,.2);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px}
+details p{color:var(--mut);margin-top:7px;font-size:14px}
+details p b{color:var(--ink)}
+.why{background:rgba(60,200,232,.06);border:1px solid rgba(60,200,232,.25);border-radius:16px;padding:12px 14px;color:var(--mut);font-size:14px;margin-top:12px}
+.why b{color:var(--ink)}
+.log{display:grid;gap:10px}
+.rel{background:var(--glass);border:1px solid rgba(245,166,91,.2);border-radius:16px;padding:12px 14px}
+.rel header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}
+.rel header b{color:var(--amb)}.rel header small{color:var(--mut);font-size:12px}
+.rel ul{padding-left:18px;color:var(--mut);font-size:13.5px}.rel li{margin-bottom:3px;overflow-wrap:anywhere}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.rail img{height:min(420px,62vh);border-radius:22px;border:1px solid var(--line);scroll-snap-align:center;flex:none;background:var(--glass)}
+.desk{display:none;margin-top:26px;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;gap:16px;align-items:center}
+.desk.show{display:flex;flex-wrap:wrap}
+.desk img{width:132px;height:132px;border-radius:14px;background:#fff;flex:none}
+.desk div{flex:1 1 200px;min-width:0}
+footer{margin:46px 0 30px;color:var(--mut);font-size:13px;text-align:center}
+footer a{color:var(--amb);text-decoration:none}
+.bar-dl{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,8,8,.94);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:10px}
+.bar-dl.show{display:flex}
+.bar-dl span{font-size:13px;color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-dl span b{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.marq{overflow-x:auto}}
 </style>
 </head>
 <body>
-<div class="glow g1"></div><div class="glow g2"></div>
+<div class="topline" id="topline"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<div class="top"><div class="wrap">
+<header class="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="AURIX">
     <svg viewBox="0 0 44 44" fill="none" stroke="#f5a65b" stroke-width="2.6" stroke-linejoin="round"><path d="M22 4 L41 39 L3 39 Z"/><path d="M13 30 H31"/></svg>
     <b>AURIX</b>
   </a>
-  <a class="btn main small" data-apk href="#">Get app</a>
-</div></div>
+  <nav class="navr">
+    <a class="l" href="#features">Features</a><a class="l" href="#sound">Sound</a><a class="l" href="#install">Install</a>
+    <a class="btn main small" data-apk href="#">Get app</a>
+  </nav>
+</div></header>
 
 <main class="wrap" id="top">
   <section class="hero">
     <div>
-      <h1>A music player that feels <span>alive</span>.</h1>
-      <p class="lead">Smart search, a queue that never runs out, synced lyrics and a clean equalizer. Made for Android.</p>
+      <div class="eyebrow"><i></i><span id="eyeb">FOR ANDROID</span></div>
+      <h1>Music that<br>feels <span class="swap" id="swap">alive</span></h1>
+      <p class="lead">Smart search, a queue that never runs out, synced lyrics and a clean equalizer. Built for your phone, tuned for your ears.</p>
       <div class="row">
-        <a class="btn main" data-apk href="#" id="dl">
+        <a class="btn main pulse" data-apk href="#" id="dl">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zm7-3 5.5-5.5-1.4-1.4-3.1 3.1V4h-2v9.2L7.9 10.1 6.5 11.5 12 17z"/></svg>
           Download
         </a>
+        <a class="btn ghost" href="#install">How to install</a>
         <button class="btn ghost sq" id="share" type="button" aria-label="Share this page">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.500 9.300 6.800 9 6 9c-1.700 0-3 1.300-3 3s1.300 3 3 3c.8 0 1.500-.3 2-.8l7.100 4.200c-.1.200-.1.400-.1.600 0 1.600 1.300 2.900 2.900 2.900s2.900-1.300 2.900-2.900-1.200-2.900-2.800-2.900z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-2.9-2.8-2.9z"/></svg>
         </button>
       </div>
-      <p class="note" id="ver">Android 8.0 or newer &middot; Free</p>
+      <div class="chips"><span class="chip">Free</span><span class="chip">Android 8.0+</span><span class="chip">No account</span><span class="chip">One small banner ad</span><a class="chip" id="vt" href="#" target="_blank" rel="noopener" hidden>Scan report</a></div>
+      <p class="note" id="ver">Loading the latest version…</p>
     </div>
 
-    <div class="phone-wrap" aria-hidden="true">
-      <div class="phone">
-        <div class="art"></div>
-        <div class="ttl">Your song</div>
-        <div class="art-name">Your artist</div>
-        <div class="bar"><span></span></div>
-        <div class="eq">
-          <i style="--d:0s"></i><i style="--d:.12s"></i><i style="--d:.3s"></i><i style="--d:.05s"></i><i style="--d:.4s"></i><i style="--d:.2s"></i>
-          <i style="--d:.35s"></i><i style="--d:.1s"></i><i style="--d:.45s"></i><i style="--d:.25s"></i><i style="--d:.15s"></i><i style="--d:.38s"></i>
-        </div>
-        <div class="ly"><p>Lyrics move with the song</p><p>Tap a line to sync it</p><p>Search any song's lyrics</p></div>
-      </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="ring r2"></div><div class="ring r1"></div><div class="ring r3"></div>
+      <div class="pw"><div class="phone" id="phone">
+        <div class="disc"><i></i></div>
+        <div class="t1">Midnight Drive</div><div class="t2">AURIX Radio</div>
+        <div class="pbar"><span></span></div>
+        <div class="bars" id="pbars"></div>
+        <div class="lyr"><p>Lyrics move with the song</p><p>Tap a line to sync it</p><p>Hear every word</p></div>
+      </div></div>
+      <div class="fl f1">🔎 Smart search</div><div class="fl f2">📜 Synced lyrics</div>
+      <div class="fl f3">🎚️ Clean EQ</div><div class="fl f4">⚡ Instant replay</div>
     </div>
   </section>
+
+  <div class="marq" aria-hidden="true"><div class="mt" id="mt"></div></div>
 
   <div class="desk" id="desk">
     <img id="qr" alt="QR code for this page" width="132" height="132">
@@ -180,102 +244,239 @@
     <div class="stat"><small>Updated</small><b id="s-date">-</b></div>
   </section>
 
-  <h2 class="reveal">What you get</h2>
-  <div class="grid">
-    <div class="f reveal"><i>🔎</i><b>Smart search</b>Suggestions while you type, songs of any length.</div>
-    <div class="f reveal"><i>📜</i><b>Synced lyrics</b>Tap the line you hear and it stays in sync.</div>
-    <div class="f reveal"><i>🎚️</i><b>Clean equalizer</b>Pop, Melody, Speaker and more, picked for each song.</div>
-    <div class="f reveal"><i>⚡</i><b>Instant replay</b>Songs you heard are kept, so going back never waits.</div>
-    <div class="f reveal"><i>🎶</i><b>Smart queue</b>Similar songs keep coming. Save the queue as a playlist.</div>
-    <div class="f reveal"><i>⏲️</i><b>Sleep timer, speed</b>Fall asleep to music, play slower or faster.</div>
-    <div class="f reveal"><i>💾</i><b>Backup</b>Save your favourites and playlists to a file.</div>
-    <div class="f reveal"><i>🔄</i><b>Updates</b>The app tells you when a new version is ready.</div>
-  </div>
+  <section id="features">
+    <h2 class="reveal"><small>FEATURES</small>Everything in one place</h2>
+    <div class="cards">
+      <div class="card reveal"><i>🔎</i><b>Smart search</b><p>Suggestions while you type, and genres like Bhojpuri, Punjabi or Ghazal show only that music.</p></div>
+      <div class="card reveal" style="--d:.05s"><i>📜</i><b>Synced lyrics</b><p>Tap the line you hear and it stays in step. Hold a line to jump there.</p></div>
+      <div class="card reveal" style="--d:.1s"><i>🎚️</i><b>Clean equalizer</b><p>Pop, Melody, Speaker and more. It even picks a sound for each song.</p></div>
+      <div class="card reveal" style="--d:.15s"><i>⚡</i><b>Instant replay</b><p>Songs you heard are kept for a while, so going back never waits.</p></div>
+      <div class="card reveal" style="--d:.2s"><i>🎶</i><b>Queue that never ends</b><p>Play similar, save the queue as a playlist, swipe to remove a song.</p></div>
+      <div class="card reveal" style="--d:.25s"><i>🔋</i><b>Battery saver</b><p>One switch turns off every moving effect and saves battery.</p></div>
+      <div class="card reveal" style="--d:.3s"><i>⏲️</i><b>Sleep timer, speed</b><p>Fall asleep to music. Play slower or faster.</p></div>
+      <div class="card reveal" style="--d:.35s"><i>💾</i><b>Backup and updates</b><p>Keep your playlists safe. The app tells you when a new version is ready.</p></div>
+    </div>
+  </section>
+
+  <section id="sound">
+    <h2 class="reveal"><small>SOUND</small>Hear the difference</h2>
+    <p class="sub reveal">These are the real presets inside the app. Tap one and watch the five bands move.</p>
+    <div class="eqbox reveal">
+      <div class="eqbars" id="eqbars"></div>
+      <div class="eqchips" id="eqchips"></div>
+      <p id="eqnote"></p>
+    </div>
+  </section>
 
   <section id="shots" hidden>
-    <h2 class="reveal">Screenshots</h2>
+    <h2 class="reveal"><small>SCREENS</small>A look inside</h2>
     <div class="rail" id="rail"></div>
   </section>
 
-  <h2 class="reveal">What's new</h2>
-  <div class="log" id="log"><div class="rel"><ul><li>Loading...</li></ul></div></div>
+  <section id="install">
+    <h2 class="reveal"><small>INSTALL</small>Three minutes, one time</h2>
+    <div class="steps">
+      <div class="step reveal"><p><b>Tap Download</b> and wait for the file <b>aurix.apk</b>.</p></div>
+      <div class="step reveal" style="--d:.05s"><p>Open the file. Your phone may ask a few safety questions. They are normal for every app that is not from the Play Store. Open the list below to see what to tap.</p></div>
+      <div class="step reveal" style="--d:.1s"><p>Tap <b>Install</b>, then <b>Open</b>. Allow <b>Notifications</b> so the music controls show on the lock screen.</p></div>
+    </div>
+    <div class="why reveal"><b>Why so many warnings?</b> AURIX is a private app. It is not on the Play Store, and its developer is new to Google, so the phone asks you to confirm. These are the phone's standard questions, the same ones you get for any file you download. You can read exactly what the app collects in the <a href="privacy.html" style="color:var(--amb)">privacy policy</a>.</div>
+    <h2 class="reveal" style="font-size:18px;margin-top:22px">What each warning means</h2>
+    <details class="reveal"><summary>"This type of file can harm your device" (Chrome)</summary><p>Chrome shows this for every .apk file. Tap <b>Download anyway</b> (or OK).</p></details>
+    <details class="reveal"><summary>"Your phone isn't allowed to install unknown apps from this source"</summary><p>Tap <b>Settings</b>, switch on <b>Allow from this source</b> for your browser, then press Back. You do this only once.</p></details>
+    <details class="reveal"><summary>Play Protect: "Unknown developer" or "App blocked"</summary><p>Tap <b>More details</b>, then <b>Install anyway</b>. If you like, tap <b>Scan app</b> first. It shows up because AURIX is signed with a new key that Google has not seen on many phones yet.</p></details>
+    <details class="reveal"><summary>Xiaomi / POCO / Redmi: "Security scan"</summary><p>The phone's own scanner checks the file. Tap <b>Continue installation</b>, then <b>Done</b> or <b>Open</b>.</p></details>
+    <details class="reveal"><summary>Music stops when the screen is off</summary><p>Some phones close apps in the background. Xiaomi / POCO: Settings &gt; Apps &gt; AURIX &gt; Battery saver &gt; <b>No restrictions</b>, and switch <b>Autostart</b> on.</p></details>
+  </section>
 
-  <h2 class="reveal">How to install</h2>
-  <div class="steps">
-    <div class="step reveal"><span class="n">1</span><p><b>Tap Download</b> and wait for the file <b>aurix.apk</b>.</p></div>
-    <div class="step reveal"><span class="n">2</span><p>Open the file. If Android asks, <b>allow your browser to install apps</b> (Settings &gt; Install unknown apps).</p></div>
-    <div class="step reveal"><span class="n">3</span><p>Tap <b>Install</b>. If Play Protect warns about an unknown developer, choose <b>Install anyway</b>.</p></div>
-  </div>
+  <section>
+    <h2 class="reveal"><small>WHAT'S NEW</small>Latest updates</h2>
+    <div class="log" id="log"><div class="rel"><ul><li>Loading…</li></ul></div></div>
+  </section>
 
-  <h2 class="reveal">Questions</h2>
-  <details><summary>Why does Android show a warning?</summary><p>AURIX is not on the Play Store, so Android shows its normal warning for apps installed from a file.</p></details>
-  <details><summary>How do I update?</summary><p>Open the app. If a new version is out, it asks you to update. You can also use Profile &gt; Check for updates. Your favourites and playlists stay.</p></details>
-  <details><summary>What does the app collect?</summary><p>Only anonymous usage counts (screens opened, minutes of music) and crash reports. It never records song names or what you search. You can turn it off in Profile &gt; Privacy &amp; Security.</p></details>
-  <details><summary>iPhone or computer?</summary><p>Android only. On a computer, scan the code above with your phone.</p></details>
+  <section>
+    <h2 class="reveal"><small>QUESTIONS</small>Good to know</h2>
+    <details class="reveal"><summary>How do I update?</summary><p>Open the app. If a new version is out it asks you to update. You can also use Profile &gt; Check for updates. Your favourites and playlists stay.</p></details>
+    <details class="reveal"><summary>What does the app collect?</summary><p>Only anonymous usage counts and crash reports, which you can switch off in the app. It never records song names or what you search. Read the full <a href="privacy.html" style="color:var(--amb)">privacy policy</a>.</p></details>
+    <details class="reveal"><summary>Why is there an ad?</summary><p>One small banner ad on top pays for the app. If there is no ad, the space stays empty.</p></details>
+    <details class="reveal"><summary>iPhone or computer?</summary><p>Android only. On a computer, scan the code above with your phone.</p></details>
+  </section>
 
-  <footer>AURIX is a personal project by Alok Kumar &middot; <a id="gh" href="#" target="_blank" rel="noopener">GitHub</a><br><a href="#top">Back to top</a></footer>
+  <footer>AURIX is a personal project by Alok Kumar &middot; <a id="gh" href="#" target="_blank" rel="noopener">GitHub</a> &middot; <a href="privacy.html">Privacy</a><br><a href="#top">Back to top</a></footer>
 </main>
 
 <div class="bar-dl" id="bar"><span><b>AURIX</b> for Android</span><a class="btn main small" data-apk href="#">Download</a></div>
 
 <script>
 (function () {
-  // On GitHub Pages the links are built from this page's address.
-  // To use another download link, put it between the quotes below.
-  var OVERRIDE_APK = "";
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var weak = (navigator.hardwareConcurrency || 4) <= 3 || (navigator.deviceMemory || 4) <= 2;
+  if (weak) document.body.classList.add("lite");
+
+  // ---- links (built from this page's address on GitHub Pages) ----
+  var OVERRIDE_APK = "";   // another download link, if you want one
+  var VT_LINK = "";        // paste your VirusTotal report link here to show a "Scan report" button
   var host = location.hostname;
   var parts = location.pathname.split("/").filter(Boolean);
-  var user = host.endsWith(".github.io") ? host.split(".")[0] : "";
-  var repo = parts[0] || "";
-  var apk = OVERRIDE_APK || (user && repo
-      ? "https://github.com/" + user + "/" + repo + "/releases/latest/download/aurix.apk" : "#");
-  document.querySelectorAll("[data-apk]").forEach(function (a) { a.href = apk; });
-
-  var $ = function (id) { return document.getElementById(id); };
-  var gh = $("gh");
+  var user = host.slice(-10) === ".github.io" ? host.split(".")[0] : "";
+  var repo = parts[0] && parts[0].indexOf(".") < 0 ? parts[0] : "";
+  var apk = OVERRIDE_APK || (user && repo ? "https://github.com/" + user + "/" + repo + "/releases/latest/download/aurix.apk" : "#");
+  $$("[data-apk]").forEach(function (a) { a.href = apk; });
+  var gh = $("#gh");
   if (user) { gh.href = "https://github.com/" + user; gh.textContent = "GitHub @" + user; } else { gh.style.display = "none"; }
+  if (VT_LINK) { var vt = $("#vt"); vt.href = VT_LINK; vt.hidden = false; }
 
+  // ---- the moving background: a network of particles ----
+  (function () {
+    var c = $("#bg"); if (!c || !c.getContext) return;
+    var ctx = c.getContext("2d"), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    var pts = [], mx = -9999, my = -9999, run = true;
+    function size() {
+      W = innerWidth; H = innerHeight;
+      c.width = W * DPR; c.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var n = Math.round(Math.min(90, (W * H) / 15000)); if (weak) n = Math.round(n * .5);
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.5 + .6, h: Math.random() < .72 ? 0 : 1 });
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        if (!reduce) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -5) p.x = W + 5; if (p.x > W + 5) p.x = -5;
+          if (p.y < -5) p.y = H + 5; if (p.y > H + 5) p.y = -5;
+          var dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+          if (d2 < 14000) { var f = (1 - d2 / 14000) * 1.6, d = Math.sqrt(d2) || 1; p.x += dx / d * f; p.y += dy / d * f; }
+        }
+        ctx.fillStyle = p.h ? "rgba(60,200,232,.8)" : "rgba(245,166,91,.85)";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], ex = p.x - q.x, ey = p.y - q.y, e2 = ex * ex + ey * ey;
+          if (e2 < 11000) {
+            ctx.strokeStyle = (p.h ? "rgba(60,200,232," : "rgba(245,166,91,") + (0.2 * (1 - e2 / 11000)) + ")";
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+      }
+    }
+    function loop() { if (!run) return; draw(); requestAnimationFrame(loop); }
+    size(); addEventListener("resize", size);
+    addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+    addEventListener("pointerleave", function () { mx = my = -9999; });
+    document.addEventListener("visibilitychange", function () { run = !document.hidden; if (run && !reduce) loop(); });
+    if (reduce) draw(); else loop();
+  })();
+
+  // ---- the headline changes word ----
+  (function () {
+    var el = $("#swap"); if (!el || reduce) return;
+    var words = ["alive", "limitless", "yours", "instant"], i = 0;
+    setInterval(function () {
+      el.classList.add("out");
+      setTimeout(function () { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); }, 260);
+    }, 2600);
+  })();
+
+  // ---- the little equalizer bars inside the phone ----
+  var pb = $("#pbars");
+  if (pb) for (var b = 0; b < 15; b++) { var s = document.createElement("i"); s.style.setProperty("--i", b); s.style.setProperty("--d", (0.55 + Math.random() * 0.8).toFixed(2) + "s"); pb.appendChild(s); }
+
+  // ---- genre strip ----
+  var genres = ["Bollywood", "Punjabi", "Haryanvi", "Bhojpuri", "Rajasthani", "Ghazal", "Sufi", "Lofi", "Devotional", "Hip Hop", "Retro", "Marathi", "Gujarati", "Tamil", "Telugu", "Party", "Workout", "Romantic"];
+  var mt = $("#mt");
+  if (mt) { var h = ""; for (var k = 0; k < 2; k++) genres.forEach(function (g) { h += "<span><b>◆</b> " + g + "</span>"; }); mt.innerHTML = h; }
+
+  // ---- the phone tilts with your finger or mouse (and a little with the phone) ----
+  (function () {
+    var stage = $("#stage"), phone = $("#phone"); if (!stage || !phone || reduce) return;
+    function tilt(x, y) { phone.style.setProperty("--ry", (x * 16) + "deg"); phone.style.setProperty("--rx", (-y * 12) + "deg"); }
+    stage.addEventListener("pointermove", function (e) { var r = stage.getBoundingClientRect(); tilt((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); });
+    stage.addEventListener("pointerleave", function () { tilt(0, 0); });
+    if (window.DeviceOrientationEvent && matchMedia("(pointer:coarse)").matches) {
+      addEventListener("deviceorientation", function (e) {
+        if (e.gamma == null) return;
+        var gx = Math.max(-1, Math.min(1, e.gamma / 35)), gy = Math.max(-1, Math.min(1, ((e.beta || 50) - 50) / 40));
+        tilt(gx * .5, gy * .5);
+      }, { passive: true });
+    }
+  })();
+
+  // ---- cards get a soft light where you touch ----
+  $$(".card").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+  });
+
+  // ---- the equalizer demo (the real presets of the app, in dB) ----
+  (function () {
+    var bands = ["60 Hz", "230 Hz", "910 Hz", "3.6 kHz", "14 kHz"];
+    var presets = {
+      "Normal": [0, 0, 0, 0, 0], "Pop": [3, 1.5, -1, 2.5, 3.5], "Bass": [8, 5, 0, -1.5, -1],
+      "Vocal": [-3, .5, 4, 3.5, .5], "Speaker": [-5, -1, 2.5, 4, 2], "Melody": [2.5, 3, 1.5, .5, -2]
+    };
+    var notes = {
+      "Normal": "Flat. The song as it is.", "Pop": "Punchy bass and bright, clear vocals.", "Bass": "Deep, strong bass.",
+      "Vocal": "Voices stand out. Good for bhajans and ghazals.", "Speaker": "Clear sound on the phone speaker. Less deep bass, more voice.",
+      "Melody": "Warm and smooth. For soft and romantic songs."
+    };
+    var box = $("#eqbars"), chips = $("#eqchips"), note = $("#eqnote"); if (!box) return;
+    var els = [];
+    bands.forEach(function (n) { var w = document.createElement("div"); w.className = "eqb"; var d = document.createElement("div"); var s = document.createElement("small"); s.textContent = n; w.appendChild(d); w.appendChild(s); box.appendChild(w); els.push(d); });
+    var cur = "Pop", jitter = null;
+    function apply(name) {
+      cur = name; var v = presets[name];
+      els.forEach(function (e, i) { e.style.height = Math.max(8, Math.min(96, 46 + v[i] * 5)) + "%"; });
+      note.textContent = notes[name];
+      $$("#eqchips button").forEach(function (b) { b.classList.toggle("on", b.textContent === name); });
+    }
+    Object.keys(presets).forEach(function (n) { var b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", function () { apply(n); }); chips.appendChild(b); });
+    apply("Pop");
+    if (!reduce) jitter = setInterval(function () {
+      if (document.hidden) return; var v = presets[cur];
+      els.forEach(function (e, i) { e.style.height = Math.max(8, Math.min(96, 46 + v[i] * 5 + (Math.random() * 8 - 4))) + "%"; });
+    }, 700);
+  })();
+
+  // ---- numbers count up ----
+  function countUp(el, to) {
+    if (reduce || to <= 0) { el.textContent = to.toLocaleString(); return; }
+    var t0 = performance.now();
+    (function f(t) { var k = Math.min(1, (t - t0) / 1200); k = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * k).toLocaleString(); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
   function ago(iso) {
     var d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-    if (d <= 0) return "today"; if (d === 1) return "yesterday";
-    if (d < 30) return d + " days ago"; var m = Math.floor(d / 30); return m + (m === 1 ? " month ago" : " months ago");
+    if (d <= 0) return "today"; if (d === 1) return "yesterday"; if (d < 30) return d + " days ago";
+    var m = Math.floor(d / 30); return m + (m === 1 ? " month ago" : " months ago");
   }
-  function lines(body) {
-    return (body || "").split(/\r?\n/).map(function (l) { return l.replace(/^[#>\-\*\s]+/, "").trim(); })
-      .filter(Boolean).slice(0, 8);
-  }
+  function lines(body) { return (body || "").split(/\r?\n/).map(function (l) { return l.replace(/^[#>\-\*\s]+/, "").trim(); }).filter(Boolean).slice(0, 8); }
 
   // version.json: the simple fallback
   fetch("version.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (v) {
-    if (v.versionName) { $("s-ver").textContent = "v" + v.versionName; $("ver").textContent = "Version " + v.versionName + "  ·  Android 8.0 or newer  ·  Free"; }
-    if (v.notes && !window.__relDone) {
-      var box = $("log"); box.innerHTML = "";
-      var d = document.createElement("div"); d.className = "rel";
-      var u = document.createElement("ul"); var li = document.createElement("li"); li.textContent = v.notes; u.appendChild(li); d.appendChild(u); box.appendChild(d);
-    }
-  }).catch(function () {});
+    if (v.versionName) { $("#s-ver").textContent = "v" + v.versionName; $("#ver").textContent = "Version " + v.versionName + "  ·  Android 8.0 or newer  ·  Free"; }
+    if (v.notes && !window.__rel) { var box = $("#log"); box.innerHTML = ""; var d = document.createElement("div"); d.className = "rel"; var u = document.createElement("ul"); var li = document.createElement("li"); li.textContent = v.notes; u.appendChild(li); d.appendChild(u); box.appendChild(d); }
+  }).catch(function () { $("#ver").textContent = "Android 8.0 or newer · Free"; });
 
-  // GitHub releases: size, downloads, date and the changelog
+  // GitHub releases: size, downloads, date and the list of changes
   if (user && repo) {
     fetch("https://api.github.com/repos/" + user + "/" + repo + "/releases?per_page=4").then(function (r) { return r.json(); }).then(function (rels) {
       if (!Array.isArray(rels) || !rels.length) return;
-      window.__relDone = true;
+      window.__rel = true;
       var total = 0;
       rels.forEach(function (r) { (r.assets || []).forEach(function (a) { if (/\.apk$/i.test(a.name)) total += a.download_count || 0; }); });
       var first = rels[0], asset = (first.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
-      $("s-ver").textContent = (first.tag_name || "").replace(/^v/i, "v") || $("s-ver").textContent;
-      if (asset) $("s-size").textContent = (asset.size / 1048576).toFixed(1) + " MB";
-      $("s-dl").textContent = total.toLocaleString();
-      $("s-date").textContent = ago(first.published_at);
-      var box = $("log"); box.innerHTML = "";
+      $("#s-ver").textContent = (first.tag_name || "").replace(/^v/i, "v") || $("#s-ver").textContent;
+      if (asset) $("#s-size").textContent = (asset.size / 1048576).toFixed(1) + " MB";
+      countUp($("#s-dl"), total);
+      $("#s-date").textContent = ago(first.published_at);
+      var box = $("#log"); box.innerHTML = "";
       rels.slice(0, 3).forEach(function (r) {
         var d = document.createElement("div"); d.className = "rel";
-        var h = document.createElement("header");
-        var b = document.createElement("b"); b.textContent = r.name || r.tag_name;
-        var s = document.createElement("small"); s.textContent = ago(r.published_at);
-        h.appendChild(b); h.appendChild(s); d.appendChild(h);
-        var u = document.createElement("ul");
-        var ls = lines(r.body); if (!ls.length) ls = ["Improvements and fixes."];
+        var h = document.createElement("header"); var b = document.createElement("b"); b.textContent = r.name || r.tag_name;
+        var s = document.createElement("small"); s.textContent = ago(r.published_at); h.appendChild(b); h.appendChild(s); d.appendChild(h);
+        var u = document.createElement("ul"); var ls = lines(r.body); if (!ls.length) ls = ["Improvements and fixes."];
         ls.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; u.appendChild(li); });
         d.appendChild(u); box.appendChild(d);
       });
@@ -283,40 +484,38 @@
   }
 
   // screenshots: put screens/1.jpg, 2.jpg ... in the repo and they appear here
-  var shown = 0;
-  for (var i = 1; i <= 8; i++) (function (n) {
-    var img = new Image(); img.alt = "AURIX screenshot " + n; img.loading = "lazy";
-    img.onload = function () { $("rail").appendChild(img); $("shots").hidden = false; shown++; };
-    img.src = "screens/" + n + ".jpg";
-  })(i);
+  for (var n = 1; n <= 8; n++) (function (i) {
+    var img = new Image(); img.alt = "AURIX screenshot " + i; img.loading = "lazy";
+    img.onload = function () { $("#rail").appendChild(img); $("#shots").hidden = false; };
+    img.src = "screens/" + i + ".jpg";
+  })(n);
 
   // not on Android: show a QR code so the phone can open this page
   if (!/Android/i.test(navigator.userAgent)) {
-    $("desk").classList.add("show");
-    var q = $("qr");
-    q.onerror = function () { $("desk").classList.remove("show"); };
+    $("#desk").classList.add("show");
+    var q = $("#qr"); q.onerror = function () { $("#desk").classList.remove("show"); };
     q.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=" + encodeURIComponent(location.href.split("#")[0]);
   }
 
   // share
-  $("share").addEventListener("click", function () {
+  $("#share").addEventListener("click", function () {
     var data = { title: "AURIX", text: "Try AURIX, a music player for Android", url: location.href.split("#")[0] };
-    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    if (navigator.share) navigator.share(data).catch(function () {});
     else if (navigator.clipboard) { navigator.clipboard.writeText(data.url); this.title = "Link copied"; }
   });
 
-  // the small download bar appears after the first screen
-  var bar = $("bar");
-  new IntersectionObserver(function (e) {
-    var gone = !e[0].isIntersecting;
-    bar.classList.toggle("show", gone); document.body.classList.toggle("has-bar", gone);
-  }).observe($("dl"));
-
-  // things slide in when you scroll to them
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: .12 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  // the small download bar after the first screen, and the line at the top that shows how far you scrolled
+  var bar = $("#bar");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { var gone = !e[0].isIntersecting; bar.classList.toggle("show", gone); document.body.classList.toggle("bar", gone); }).observe($("#dl"));
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+    $$(".reveal").forEach(function (el) { io.observe(el); });
+  } else { $$(".reveal").forEach(function (el) { el.classList.add("in"); }); }
+  var tl = $("#topline"), tick = false;
+  addEventListener("scroll", function () {
+    if (tick) return; tick = true;
+    requestAnimationFrame(function () { var m = document.documentElement.scrollHeight - innerHeight; tl.style.transform = "scaleX(" + (m > 0 ? Math.min(1, scrollY / m) : 0) + ")"; tick = false; });
+  }, { passive: true });
 })();
 </script>
 </body>
