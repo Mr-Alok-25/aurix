@@ -1,7 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
-  "notes": "Big update: new search with suggestions and long songs, a stronger equalizer, songs saved for instant replay, save your queue as a playlist, tap-to-sync lyrics, share AURIX with a QR code, and many fixes.",
-  "apkUrl": "",
+  "versionCode": 4,
+  "versionName": "1.3",
+  "notes": "• Smooth page and button animations\n• New live background that dances with your music\n• Rearrange mode for playlists and the queue\n• Search shows the channel; pick a song and Up Next fills with similar songs\n• Home: Based on Your Recent Plays and Artists for You\n• No AI-made songs, no repeated songs, smaller and faster lists",
   "force": false
 }
